@@ -63,4 +63,14 @@ object AttendanceMath {
             if (regular == 0) null else c.date!! to present * 100.0 / regular
         }
     }
+
+    /** projeced tally after attending and skipping future classes */
+    fun simulate(attend: Int, miss: Int): Tally {
+      val safeAttend = attend.coerceAtLeast(0)
+      val safeMiss = miss.coerceAtLeast(0)
+      return Tally(
+        attended = attended + safeAttend,
+        total = total + safeAttend + safeMiss
+      )
+    }
 }
