@@ -22,6 +22,13 @@ data class Tally(val attended: Int, val total: Int) {
         return ceil((target * total - 100.0 * attended) / (100 - target)).toInt().coerceAtLeast(0)
     }
 
+    /** projeced tally after attending and skipping future classes */
+    fun simulate(attend: Int, miss: Int): Tally {
+        val a = attend.coerceAtLeast(0)
+        val m = miss.coerceAtLeast(0)
+        return Tally(attended = attended + a, total = total + a + m)
+    }
+
     companion object {
         val ZERO = Tally(0, 0)
     }
@@ -62,15 +69,5 @@ object AttendanceMath {
             // an extra before any regular class has no bottom to divide by yet
             if (regular == 0) null else c.date!! to present * 100.0 / regular
         }
-    }
-
-    /** projeced tally after attending and skipping future classes */
-    fun simulate(attend: Int, miss: Int): Tally {
-      val safeAttend = attend.coerceAtLeast(0)
-      val safeMiss = miss.coerceAtLeast(0)
-      return Tally(
-        attended = attended + safeAttend,
-        total = total + safeAttend + safeMiss
-      )
     }
 }

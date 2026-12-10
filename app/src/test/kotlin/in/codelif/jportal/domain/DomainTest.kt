@@ -178,4 +178,16 @@ class DomainTest {
         assertEquals("End sem", ExamEvent("E3", "END TERM 2026").short)
         assertNull(ExamEvent("E1", "TEST-1").outOf)
     }
+
+    @Test
+    fun `simulate projects attending and missing future classes`() {
+        assertEquals(Tally(30, 40), Tally(30, 40).simulate(0, 0))
+        val up = Tally(30, 40).simulate(5, 0)
+        assertEquals(Tally(35, 45), up)
+        assertEquals(77.78, up.percent, 0.01)
+        assertEquals(Tally(30, 45), Tally(30, 40).simulate(0, 5))
+        assertEquals(Tally(30, 40), Tally(30, 40).simulate(-3, -2))
+        assertEquals(50.0, Tally.ZERO.simulate(2, 2).percent, 0.0)
+    }
+
 }
