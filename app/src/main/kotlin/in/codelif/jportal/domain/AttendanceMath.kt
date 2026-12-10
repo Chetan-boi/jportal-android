@@ -5,6 +5,7 @@ import java.time.LocalDate
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor
+import kotlin.math.roundToInt
 
 /** attended / total with the target-driven verdicts jportal users know */
 data class Tally(val attended: Int, val total: Int) {
@@ -22,7 +23,7 @@ data class Tally(val attended: Int, val total: Int) {
         return ceil((target * total - 100.0 * attended) / (100 - target)).toInt().coerceAtLeast(0)
     }
 
-    /** projeced tally after attending and skipping future classes */
+    /** projected tally after attending and skipping future classes */
     fun simulate(attend: Int, miss: Int): Tally {
         val a = attend.coerceAtLeast(0)
         val m = miss.coerceAtLeast(0)
@@ -32,6 +33,12 @@ data class Tally(val attended: Int, val total: Int) {
     companion object {
         val ZERO = Tally(0, 0)
     }
+}
+
+/** whole number for the screen, never rounded up onto [target]: 74.6 reads 74, not a 75 flagged as short */
+fun shownPercent(percent: Double, target: Int): Int {
+    val r = percent.roundToInt()
+    return if (percent < target && r >= target) r - 1 else r
 }
 
 enum class DayMark { Present, Absent, Mixed }

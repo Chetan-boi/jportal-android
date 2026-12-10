@@ -190,4 +190,13 @@ class DomainTest {
         assertEquals(50.0, Tally.ZERO.simulate(2, 2).percent, 0.0)
     }
 
+    @Test
+    fun `a shown percentage never rounds up onto the target`() {
+        assertEquals(74, shownPercent(74.6, 75))
+        assertEquals(75, shownPercent(75.0, 75))
+        assertEquals(76, shownPercent(75.6, 75))
+        // nowhere near the target, plain rounding
+        assertEquals(63, shownPercent(62.5, 75))
+        assertEquals(99, shownPercent(99.6, 100))
+    }
 }
